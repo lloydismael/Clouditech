@@ -1,0 +1,33 @@
+---
+import Icon from './Icon.astro';
+import Shot from './Shot.astro';
+import type { Project } from '../data/projects';
+
+interface Props {
+  project: Project;
+  index?: number;
+  headingLevel?: 'h2' | 'h3';
+}
+const { project: p, index = 0, headingLevel: H = 'h3' } = Astro.props;
+---
+
+<article
+  class="p-card group relative"
+  data-reveal={String(index)}
+  data-services={p.services.join(' ')}
+  data-search={`${p.title} ${p.category} ${p.outcome} ${p.stack.join(' ')}`.toLowerCase()}
+>
+  <div class="p-card-media" style={`--accent:${p.accent}`}>
+    <Shot project={p} vtName={`shot-${p.slug}`} sizes="(min-width: 1024px) 40vw, (min-width: 768px) 50vw, 100vw" />
+  </div>
+  <div class="p-card-row">
+    <div>
+      <p class="label">{p.category}</p>
+      <H class="p-card-title mt-2">
+        <a href={`/projects/${p.slug}/`} class="after:absolute after:inset-0 after:content-['']" transition:name={`title-${p.slug}`}>{p.title}</a>
+      </H>
+    </div>
+    <span class="arr" aria-hidden="true"><Icon name="arrowRight" class="size-4" /></span>
+  </div>
+  <p class="-mt-2 text-muted">{p.outcome}</p>
+</article>

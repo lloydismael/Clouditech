@@ -1,0 +1,53 @@
+---
+import Icon from './Icon.astro';
+import ThemeSwitch from './ThemeSwitch.astro';
+import { site, nav } from '../data/site';
+import { services } from '../data/services';
+const year = new Date().getFullYear();
+const letters = 'clouditech'.split('');
+---
+
+<footer class="footer relative overflow-clip border-t border-line pt-20">
+  <div class="wrap grid gap-12 md:grid-cols-12">
+    <div class="md:col-span-5">
+      <p class="display-sm max-w-sm">Founder-led Azure engineering from <em class="it">Makati</em>, for teams anywhere.</p>
+      <div class="mt-8 flex flex-wrap items-center gap-4">
+        <span class="label">Theme</span>
+        <ThemeSwitch />
+      </div>
+    </div>
+    <nav class="md:col-span-2" aria-labelledby="f-site">
+      <h2 id="f-site" class="label">Site</h2>
+      <ul class="mt-5 grid gap-2.5">
+        <li><a class="ulink" href="/">Home</a></li>
+        {nav.map((n) => <li><a class="ulink" href={n.href}>{n.label}</a></li>)}
+      </ul>
+    </nav>
+    <nav class="md:col-span-2" aria-labelledby="f-svc">
+      <h2 id="f-svc" class="label">Services</h2>
+      <ul class="mt-5 grid gap-2.5">
+        {services.map((s) => <li><a class="ulink" href={`/services/${s.slug}/`}>{s.short}</a></li>)}
+      </ul>
+    </nav>
+    <div class="md:col-span-3">
+      <h2 class="label">Contact</h2>
+      <ul class="mt-5 grid gap-2.5">
+        <li><a class="ulink break-all" href={`mailto:${site.email}`}>{site.email}</a></li>
+        <li><a class="ulink" href={site.phoneHref}>{site.phone}</a></li>
+        <li class="text-muted">{site.location}</li>
+        <li><a class="ulink inline-flex items-center gap-1.5" href={site.github} target="_blank" rel="noopener noreferrer">GitHub <Icon name="arrowUpRight" class="size-3.5" /></a></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="wrap mt-16 flex flex-col gap-2 border-t border-line py-5 sm:flex-row sm:justify-between">
+    <span class="label">© {year} {site.legalName}</span>
+    <span class="label">{site.registration}</span>
+  </div>
+
+  <div class="wordmark-clip px-3" aria-hidden="true">
+    <div class="wordmark" data-reveal-self>
+      {letters.map((l, i) => <span style={`--i:${i}`}>{l}</span>)}
+    </div>
+  </div>
+</footer>

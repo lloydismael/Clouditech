@@ -1,0 +1,41 @@
+---
+// Big numbered service rows. Hover: volt wipe + a floating detail card that follows the cursor.
+import Icon from './Icon.astro';
+import { services as all, type Service } from '../data/services';
+
+interface Props {
+  items?: Service[];
+  headingLevel?: 'h2' | 'h3';
+}
+const { items = all, headingLevel: H = 'h3' } = Astro.props;
+---
+
+<div data-float-list>
+  <ul class="svc-list">
+    {items.map((s, i) => (
+      <li data-reveal={String(i)}>
+        <a href={`/services/${s.slug}/`} class="svc-row" data-fc-key={s.slug}>
+          <span class="idx">{String(i + 1).padStart(2, '0')}</span>
+          <H class="svc-title">{s.title}</H>
+          <p class="svc-head">{s.headline}</p>
+          <span class="svc-arrow" aria-hidden="true"><Icon name="arrowRight" /></span>
+        </a>
+      </li>
+    ))}
+  </ul>
+
+  <div class="float-card" aria-hidden="true" data-float-card>
+    <div class="float-card-inner">
+      {items.map((s) => (
+        <div data-fc-slot={s.slug}>
+          <div class="flex items-center justify-between">
+            <Icon name={s.icon} class="size-8 text-volt" />
+            <span class="label !text-[color-mix(in_oklab,var(--color-paper)_60%,transparent)]">{s.stage}</span>
+          </div>
+          <p class="mt-6 text-[0.95rem] leading-snug opacity-80">{s.summary}</p>
+          <ul class="mt-5 flex flex-wrap gap-1.5">{s.stack.map((t) => <li class="chip">{t}</li>)}</ul>
+        </div>
+      ))}
+    </div>
+  </div>
+</div>

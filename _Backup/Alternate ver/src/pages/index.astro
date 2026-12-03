@@ -1,0 +1,186 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Icon from '../components/Icon.astro';
+import SectionHead from '../components/SectionHead.astro';
+import ServiceRows from '../components/ServiceRows.astro';
+import WorkCard from '../components/WorkCard.astro';
+import Ticker from '../components/Ticker.astro';
+import CtaBig from '../components/CtaBig.astro';
+import { bookingHref, site, stats, technologies, testimonials } from '../data/site';
+import { projects } from '../data/projects';
+
+const featured = projects.filter((p) => p.featured).slice(0, 4);
+
+const reasons = [
+  { icon: 'user', title: 'Founder-led delivery', text: 'You work directly with the engineer who designs and builds your platform. No hand-offs, no account-manager layer.' },
+  { icon: 'code', title: 'Everything as code', text: 'Infrastructure, pipelines, and policies are versioned and documented, so your environment is never a black box.' },
+  { icon: 'lock', title: 'Security by default', text: 'Identity, network boundaries, and guardrails are designed in from day one, not bolted on after an incident.' },
+  { icon: 'gauge', title: 'Cost-aware operations', text: 'Monthly reviews keep spend visible and right-sized as your workloads and team grow.' },
+] as const;
+
+const process = [
+  { title: 'Assess', text: 'Review your environment, priorities, risks, and constraints.' },
+  { title: 'Design', text: 'Agree the target architecture, security approach, and cost model.' },
+  { title: 'Build', text: 'Deliver in tested increments with automation and monitoring included.' },
+  { title: 'Operate', text: 'Monitor, maintain, and improve as your needs evolve.' },
+];
+---
+
+<Layout
+  title="Clouditech | Azure Managed Services, Migration & DevOps in the Philippines"
+  description="Clouditech builds, automates, and manages secure Microsoft Azure platforms for growing businesses: cloud migration, Azure DevOps, managed cloud operations, and AI automation."
+  jsonLd={[{ '@context': 'https://schema.org', '@type': 'WebSite', '@id': `${site.url}/#website`, name: 'Clouditech', url: site.url, publisher: { '@id': `${site.url}/#organization` }, inLanguage: 'en' }]}
+>
+  <!-- ============ HERO ============ -->
+  <section class="hero" data-hero aria-labelledby="hero-title">
+    <div class="hero-glow" aria-hidden="true"></div>
+    <div class="wrap intro">
+      <div class="flex flex-wrap items-center justify-between gap-4 border-b border-line pb-4" style="--d:0">
+        <span class="label label-ink inline-flex items-center gap-2"><span class="dot dot-live"></span>Managed Microsoft Azure services</span>
+        <span class="label">Makati, PH · <span data-clock>--:--</span> PHT</span>
+      </div>
+
+      <div class="mt-8 grid items-end gap-10 sm:mt-12 lg:grid-cols-12">
+        <h1 id="hero-title" class="display-xl lg:col-span-8">
+          <span class="hero-line" data-drift="-1" style="--d:1"><span>Azure,</span></span>
+          <span class="hero-line" data-drift="1" style="--d:2"><span><em class="it">quietly</em></span></span>
+          <span class="hero-line" data-drift="-0.6" style="--d:3"><span>handled.</span></span>
+        </h1>
+
+        <div class="terminal liquid-glass lg:col-span-4" style="--d:5" data-terminal aria-label="Example platform status" role="img">
+          <div class="terminal-bar" aria-hidden="true"><i></i><i></i><i></i><span class="label ml-2">~/clouditech</span></div>
+          <div aria-hidden="true">
+            <div><span class="ok">$</span> <span data-line="cmd">clouditech status --env prod</span></div>
+            <div data-line><span class="ok">✓</span> landing-zone <span class="muted">· policy compliant</span></div>
+            <div data-line><span class="ok">✓</span> pipelines <span class="muted">· every change reviewed</span></div>
+            <div data-line><span class="ok">✓</span> monitoring <span class="muted">· alerts routed</span></div>
+            <div data-line><span class="ok">✓</span> backups <span class="muted">· restore tested</span></div>
+            <div data-line><span class="ok">✓</span> cost-review <span class="muted">· scheduled monthly</span></div>
+            <div data-line><span class="muted">all systems calm</span> <span class="caret"></span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="mt-10 grid items-center gap-8 border-t border-line pt-8 lg:grid-cols-12" style="--d:4">
+        <p class="lede lg:col-span-5">Clouditech builds, automates, and operates Azure for growing businesses, so your team can ship with confidence instead of firefighting infrastructure.</p>
+        <div class="flex flex-wrap gap-3 lg:col-span-5 lg:col-start-7">
+          <a href={bookingHref} class="btn btn-volt" data-magnetic><span class="roll" data-text="Book a free assessment"><span>Book a free assessment</span></span><Icon name="arrowRight" /></a>
+          <a href="/projects/" class="btn" data-magnetic><span class="roll" data-text="See the work"><span>See the work</span></span><Icon name="arrowRight" /></a>
+        </div>
+        <a href="#statement" class="spin-badge hidden justify-self-end lg:col-span-2 lg:grid" aria-label="Scroll to explore">
+          <svg class="ring" viewBox="0 0 100 100" aria-hidden="true">
+            <defs><path id="circ" d="M50 50m-38 0a38 38 0 1 1 76 0a38 38 0 1 1-76 0" /></defs>
+            <text font-family="IBM Plex Mono, monospace" font-size="8.6" letter-spacing="2.2" fill="currentColor"><textPath href="#circ">SCROLL · TO · EXPLORE · SCROLL · TO · EXPLORE ·</textPath></text>
+          </svg>
+          <Icon name="arrowDown" class="arrow" strokeWidth={2} />
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ TICKER ============ -->
+  <div class="py-10"><Ticker items={technologies} /></div>
+
+  <!-- ============ STATEMENT + STATS ============ -->
+  <section id="statement" class="section" aria-labelledby="statement-title">
+    <div class="wrap">
+      <SectionHead index="01" label="Who we are" />
+      <h2 id="statement-title" class="sr-only">About Clouditech</h2>
+      <p class="scrub display-md mt-12 max-w-[22ch] sm:max-w-[26ch]">
+        We design, automate and operate Microsoft Azure for growing teams. Founder-led, everything as code, and accountable long after go-live.
+      </p>
+      {stats.length > 0 && (
+        <dl class="mt-20 grid gap-10 sm:grid-cols-3">
+          {stats.map((s, i) => (
+            <div class="stat flex flex-col" data-reveal={String(i)}>
+              <dt class="order-2 mt-3 max-w-[22ch] text-muted">{s.label}</dt>
+              <dd class="stat-num" data-count={s.value} data-suffix={s.suffix ?? ''}>{s.value}{s.suffix}</dd>
+            </div>
+          ))}
+        </dl>
+      )}
+    </div>
+  </section>
+
+  <!-- ============ SERVICES ============ -->
+  <section id="services" class="section !pt-0" aria-labelledby="services-title">
+    <div class="wrap">
+      <SectionHead index="02" label="Services" title="Everything your Azure platform needs." accent="Azure" id="services-title" />
+      <div class="mt-14"><ServiceRows /></div>
+    </div>
+  </section>
+
+  <!-- ============ WORK (sticky stack) ============ -->
+  <section id="work" class="section !pt-0" aria-labelledby="work-title">
+    <div class="wrap">
+      <div class="flex flex-wrap items-end justify-between gap-6">
+        <SectionHead index="03" label="Selected work" title="Real problems, shipped platforms." accent="shipped" id="work-title" class="flex-1" />
+        <a href="/projects/" class="btn" data-magnetic><span class="roll" data-text="All projects"><span>All projects</span></span><Icon name="arrowRight" /></a>
+      </div>
+      <ol class="stack-list mt-14">
+        {featured.map((p, i) => <WorkCard project={p} n={i} total={featured.length} />)}
+      </ol>
+    </div>
+  </section>
+
+  <!-- ============ PROCESS (inverted) ============ -->
+  <section id="process" class="ink-section section" aria-labelledby="process-title">
+    <div class="wrap grid gap-14 lg:grid-cols-12">
+      <div class="lg:col-span-5">
+        <div class="lg:sticky lg:top-32">
+          <div class="sec-head" data-reveal-self><span class="idx">04</span><span class="label">How we work</span><span class="rule" aria-hidden="true"></span></div>
+          <h2 id="process-title" class="display-md mt-10" data-split>A <em class="it">predictable</em> path from assessment to operation.</h2>
+          <p class="lede mt-6 max-w-md">Every engagement makes decisions visible, reduces delivery risk, and leaves your platform easier to run.</p>
+        </div>
+      </div>
+      <ol class="steps lg:col-span-6 lg:col-start-7" data-steps>
+        <span class="steps-rail" aria-hidden="true"><span></span></span>
+        {process.map((s, i) => (
+          <li class="step">
+            <span class="step-dot">0{i + 1}</span>
+            <div>
+              <h3 class="step-title">{s.title}</h3>
+              <p class="mt-4 max-w-sm text-muted">{s.text}</p>
+            </div>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <!-- ============ WHY ============ -->
+  <section id="why" class="section" aria-labelledby="why-title">
+    <div class="wrap">
+      <SectionHead index="05" label="Why Clouditech" title="Senior expertise, without the enterprise overhead." accent="without" id="why-title" />
+      <div class="cells mt-14 sm:grid-cols-2 lg:grid-cols-4">
+        {reasons.map((r, i) => (
+          <article class="cell" data-reveal={String(i)}>
+            <Icon name={r.icon} class="cell-icon" strokeWidth={1.3} />
+            <div>
+              <h3 class="display-sm">{r.title}</h3>
+              <p class="cell-text mt-3 text-[0.98rem]">{r.text}</p>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  {testimonials.length > 0 && (
+    <section id="testimonials" class="section !pt-0" aria-labelledby="testimonials-title">
+      <div class="wrap">
+        <SectionHead index="06" label="Client voices" title="What teams say." id="testimonials-title" />
+        <div class="mt-14 grid gap-10 md:grid-cols-2">
+          {testimonials.map((t, i) => (
+            <figure class="border-t border-ink pt-6" data-reveal={String(i)}>
+              <blockquote class="display-sm">“{t.quote}”</blockquote>
+              <figcaption class="label mt-6">{t.name} · {t.role}, {t.company}</figcaption>
+            </figure>
+          ))}
+        </div>
+      </div>
+    </section>
+  )}
+
+  <CtaBig />
+</Layout>

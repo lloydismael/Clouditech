@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+# Sitemap for Google Search Console & Bing Webmaster Tools
+Sitemap: https://clouditechsolution.com/sitemap.xml

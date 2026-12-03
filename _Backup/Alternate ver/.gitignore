@@ -1,0 +1,5 @@
+.copilot-azure/
+node_modules/
+dist/
+.astro/
+repomix-output.*

@@ -1,0 +1,19 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Icon from '../components/Icon.astro';
+---
+
+<Layout title="Page not found | Clouditech" description="The page you were looking for could not be found." noindex>
+  <section class="relative grid min-h-[90svh] place-items-center overflow-clip px-5 pt-28 text-center">
+    <div class="hero-glow" aria-hidden="true" style="--gx:50%;--gy:40%"></div>
+    <div class="intro">
+      <p class="label label-ink" style="--d:0">Error 404 · route not deployed</p>
+      <h1 class="display-xl mt-6" style="--d:1">Lost in <em class="it">the</em> cloud.</h1>
+      <p class="lede mx-auto mt-8 max-w-md" style="--d:2">The page may have moved during our redesign. Let’s get you back on track.</p>
+      <div class="mt-10 flex flex-wrap justify-center gap-3" style="--d:3">
+        <a href="/" class="btn btn-volt" data-magnetic><span class="roll" data-text="Back to home"><span>Back to home</span></span><Icon name="arrowRight" /></a>
+        <a href="/projects/" class="btn" data-magnetic><span class="roll" data-text="See the work"><span>See the work</span></span><Icon name="arrowRight" /></a>
+      </div>
+    </div>
+  </section>
+</Layout>

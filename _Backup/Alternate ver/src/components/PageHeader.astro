@@ -1,0 +1,28 @@
+---
+interface Props {
+  index?: string;
+  eyebrow: string;
+  title: string;
+  /** Word(s) in the title to render as the italic serif accent */
+  accent?: string;
+  intro?: string;
+}
+const { index = '00', eyebrow, title, accent, intro } = Astro.props;
+const [before, after] = accent && title.includes(accent) ? title.split(accent) : [title, undefined];
+---
+
+<section class="relative overflow-clip pb-12 pt-36 sm:pb-20 sm:pt-44">
+  <div class="hero-glow" aria-hidden="true" style="--gx:85%;--gy:10%"></div>
+  <div class="wrap intro">
+    {Astro.slots.has('before') && <div class="mb-10" style="--d:0"><slot name="before" /></div>}
+    <div class="flex items-center gap-3" style="--d:1">
+      <span class="idx">{index}</span>
+      <span class="label label-ink">{eyebrow}</span>
+    </div>
+    <h1 class="display-lg mt-6 max-w-[16ch]" style="--d:2">
+      <slot name="title">{before}{after !== undefined && <><em class="it">{accent}</em>{after}</>}</slot>
+    </h1>
+    {intro && <p class="lede mt-8 max-w-2xl" style="--d:3">{intro}</p>}
+    <div style="--d:4"><slot /></div>
+  </div>
+</section>

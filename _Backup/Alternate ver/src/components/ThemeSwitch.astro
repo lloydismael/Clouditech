@@ -1,0 +1,25 @@
+---
+// Segmented Light / Dark / System control. State is handled in src/scripts/theme.ts.
+import Icon from './Icon.astro';
+const options = [
+  { value: 'light', label: 'Light', icon: 'sun' },
+  { value: 'dark', label: 'Dark', icon: 'moon' },
+  { value: 'system', label: 'System', icon: 'monitor' },
+] as const;
+---
+
+<div class="theme-switch" role="radiogroup" aria-label="Colour theme" data-theme-switch>
+  <span class="theme-thumb" aria-hidden="true"></span>
+  {options.map((o) => (
+    <button type="button" role="radio" aria-checked="false" data-theme-value={o.value} aria-label={`${o.label} theme`} title={o.label}>
+      <Icon name={o.icon} class="size-4" />
+    </button>
+  ))}
+</div>
+
+<style>
+  .theme-switch { position: relative; display: inline-grid; grid-template-columns: repeat(3, 2.5rem); padding: 0.2rem; border-radius: 999px; border: 1px solid var(--color-line); }
+  .theme-switch button { position: relative; z-index: 1; display: grid; place-items: center; height: 2.2rem; border-radius: 999px; color: var(--color-muted); transition: color 400ms; }
+  .theme-switch button[aria-checked='true'] { color: var(--color-on-volt); }
+  .theme-thumb { position: absolute; top: 0.2rem; left: 0.2rem; width: 2.5rem; height: 2.2rem; border-radius: 999px; background: var(--color-volt); translate: calc(var(--idx, 0) * 100%) 0; transition: translate 600ms var(--ease-spring); }
+</style>
