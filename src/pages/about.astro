@@ -2,7 +2,9 @@
 import Layout from '../layouts/Layout.astro';
 import Icon from '../components/Icon.astro';
 import PageHeader from '../components/PageHeader.astro';
-import CtaBand from '../components/CtaBand.astro';
+import SectionHead from '../components/SectionHead.astro';
+import Ticker from '../components/Ticker.astro';
+import CtaBig from '../components/CtaBig.astro';
 import { site, technologies } from '../data/site';
 
 const principles = [
@@ -15,57 +17,72 @@ const principles = [
 <Layout
   title="About Clouditech | Founder-led Azure Managed Services in Makati"
   description="Clouditech is a founder-led Azure managed services provider based in Makati City, helping startups and growing businesses build and run secure cloud environments."
+  ogImage="/og/about.png"
+  jsonLd={[
+    { '@context': 'https://schema.org', '@type': 'AboutPage', url: `${site.url}/about/`, about: { '@id': `${site.url}/#organization` } },
+    {
+      '@context': 'https://schema.org',
+      '@type': 'Person',
+      '@id': `${site.url}/about/#founder`,
+      name: site.founder,
+      jobTitle: 'Founder & Cloud Engineer',
+      worksFor: { '@id': `${site.url}/#organization` },
+      url: `${site.url}/about/`,
+      sameAs: [site.github],
+      address: { '@type': 'PostalAddress', addressLocality: 'Makati City', addressCountry: 'PH' },
+      knowsAbout: ['Microsoft Azure', 'Azure DevOps', 'Microsoft 365', 'Microsoft Entra ID', 'Kubernetes', 'Infrastructure as Code'],
+    },
+  ]}
 >
-  <PageHeader eyebrow="About Clouditech" title="Direct expertise. Long-term accountability." intro="Clouditech is an Azure managed services provider based in Makati City, helping startups and growing businesses build and operate cloud environments with fewer surprises." />
+  <PageHeader index="A" eyebrow="About Clouditech" title="Direct expertise. Long-term accountability." accent="Long-term" intro="Clouditech is an Azure managed services provider based in Makati City, helping startups and growing businesses build and operate cloud environments with fewer surprises." />
 
-  <section class="section-pad !pt-4" aria-labelledby="story-title">
-    <div class="wrap grid gap-10 lg:grid-cols-[1.2fr_1fr]">
-      <div class="card" data-reveal>
-        <h2 id="story-title" class="text-2xl font-bold">Why we exist</h2>
-        <div class="prose-ct">
-          <p>Growing teams need a cloud platform that is secure, affordable, and easy to change, but they rarely have a dedicated platform team to build and run it.</p>
-          <p>Clouditech fills that gap. We combine hands-on architecture and automation experience with a practical understanding of operations, security, and cost, and we stay accountable after go-live.</p>
-          <p>Engagements are led by {site.founder}, so you always work directly with a senior engineer.</p>
-        </div>
+  <section class="section !pt-8" aria-labelledby="story-title">
+    <div class="wrap grid gap-16 lg:grid-cols-12">
+      <div class="lg:col-span-7">
+        <SectionHead index="01" label="Why we exist" />
+        <h2 id="story-title" class="sr-only">Why we exist</h2>
+        <p class="scrub display-sm mt-10">
+          Growing teams need a cloud platform that is secure, affordable, and easy to change, but they rarely have a dedicated platform team to build and run it. Clouditech fills that gap, and stays accountable after go-live.
+        </p>
+        <p class="lede mt-10 max-w-xl">We combine hands-on architecture and automation experience with a practical understanding of operations, security, and cost. Engagements are led by {site.founder}, so you always work directly with a senior engineer.</p>
       </div>
-      <dl class="grid content-start gap-4 sm:grid-cols-2 lg:grid-cols-1">
-        <div class="card flex flex-col" data-reveal="1">
-          <dt class="order-2 mt-1 text-sm text-muted">Hands-on cloud and IT engineering</dt>
-          <dd class="font-display text-4xl font-extrabold text-gradient" data-count="9" data-suffix="+ years">9+ years</dd>
+      <aside class="lg:col-span-4 lg:col-start-9" aria-label="At a glance">
+        <div class="lg:sticky lg:top-32 grid gap-10">
+          <div class="stat flex flex-col" data-reveal="0">
+            <span class="order-2 mt-3 text-muted">Hands-on cloud and IT engineering</span>
+            <span class="stat-num" data-count="9" data-suffix="+">9+</span>
+          </div>
+          <div class="stat" data-reveal="1">
+            <span class="display-sm">Makati City</span>
+            <p class="mt-3 text-muted">Philippines-based, supporting remote clients</p>
+          </div>
+          <a href={site.github} target="_blank" rel="noopener noreferrer" class="btn self-start" data-reveal="2"><Icon name="github" /><span class="roll" data-text="GitHub"><span>GitHub</span></span></a>
         </div>
-        <div class="card flex flex-col" data-reveal="2">
-          <dt class="order-2 mt-1 text-sm text-muted">Philippines-based, supporting remote clients</dt>
-          <dd class="font-display text-3xl font-extrabold">Makati City</dd>
-        </div>
-      </dl>
+      </aside>
     </div>
   </section>
 
-  <section class="section-pad bg-white/50" aria-labelledby="principles-title">
+  <section class="section !pt-0" aria-labelledby="principles-title">
     <div class="wrap">
-      <h2 id="principles-title" class="text-3xl font-bold sm:text-4xl" data-reveal>How we work with you</h2>
-      <div class="mt-10 grid gap-6 md:grid-cols-3">
+      <SectionHead index="02" label="Principles" title="How we work with you." accent="with" id="principles-title" />
+      <div class="cells mt-14 md:grid-cols-3">
         {principles.map((p, i) => (
-          <div data-reveal={String(i)}>
-            <article class="card card-hover h-full">
-              <span class="icon-tile"><Icon name={p.icon} /></span>
-              <h3 class="mt-5 text-xl font-bold">{p.title}</h3>
-              <p class="mt-2 text-muted">{p.text}</p>
-            </article>
-          </div>
+          <article class="cell" data-reveal={String(i)}>
+            <Icon name={p.icon} class="cell-icon" strokeWidth={1.3} />
+            <div>
+              <h3 class="display-sm">{p.title}</h3>
+              <p class="cell-text mt-3">{p.text}</p>
+            </div>
+          </article>
         ))}
       </div>
     </div>
   </section>
 
-  <section class="section-pad" aria-labelledby="tools-title">
-    <div class="wrap">
-      <h2 id="tools-title" class="text-3xl font-bold" data-reveal>Tools and platforms we use</h2>
-      <ul class="mt-8 flex flex-wrap gap-2" data-reveal>
-        {technologies.map((t) => <li class="badge !px-4 !py-2 !text-sm">{t}</li>)}
-      </ul>
-    </div>
+  <section class="pb-24" aria-labelledby="tools-title">
+    <div class="wrap"><SectionHead index="03" label="Tools and platforms we use" id="tools-title" /></div>
+    <div class="mt-14"><Ticker items={technologies} /></div>
   </section>
 
-  <CtaBand />
+  <CtaBig />
 </Layout>

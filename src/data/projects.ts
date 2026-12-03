@@ -22,9 +22,13 @@ export interface Project {
   metrics?: ProjectMetric[];
   // Live deployment of the project. Rendered as a "Visit live site" link when present.
   url?: string;
-  // Preview image shown as the card cover. Falls back to a generated SVG when absent.
+  // Preview image. High-res sources in src/assets/projects/ (same file name) are optimised automatically.
   image?: string;
   previewLabel?: string;
+  // Extra screenshots for the case-study gallery.
+  gallery?: { src: string; alt: string }[];
+  // ISO date of the last meaningful content change. Used for sitemap <lastmod>.
+  updated?: string;
   featured: boolean;
   accent: string;
 }
@@ -54,8 +58,9 @@ export const projects: Project[] = [
     after: ['Single request portal with routing', 'Role-based workflow with clear owners', 'Live dashboards, no manual reports'],
     url: 'https://esgrequesthub.com/',
     image: '/assets/projects/request-hub.webp',
+    updated: '2026-12-04',
     featured: true,
-    accent: '#1769e0',
+    accent: '#3b6cf6',
   },
   {
     slug: 'azure-csp-calculator',
@@ -77,8 +82,9 @@ export const projects: Project[] = [
     after: ['Central pricing engine', 'Same inputs → same quote', 'Faster quote preparation'],
     url: 'https://azurecsp.clouditechsolution.com/',
     image: '/assets/projects/azure-csp-calculator.webp',
+    updated: '2026-12-04',
     featured: true,
-    accent: '#0b8f83',
+    accent: '#14b8a6',
   },
   {
     slug: 'learning-portal',
@@ -101,8 +107,9 @@ export const projects: Project[] = [
     url: 'https://ldp.clouditechsolution.com/',
     image: '/assets/projects/learning-portal.svg',
     previewLabel: 'Illustrative preview',
+    updated: '2026-12-04',
     featured: true,
-    accent: '#6e56cf',
+    accent: '#8b5cf6',
   },
   {
     slug: 'putocopy',
@@ -120,8 +127,9 @@ export const projects: Project[] = [
     results: ['Repetitive copy steps reduced to a single action', 'Fewer formatting mistakes'],
     before: ['Manual copy and reformat', 'Frequent formatting errors'],
     after: ['One-step content copy', 'Consistent output every time'],
+    updated: '2026-12-04',
     featured: false,
-    accent: '#ff8a4c',
+    accent: '#ff7a45',
   },
   {
     slug: 'seller-development-request-form',
@@ -143,20 +151,13 @@ export const projects: Project[] = [
       'Requests triaged and approved from one dashboard',
       'Less back-and-forth chasing missing information',
     ],
-    before: [
-      'Requests sent by email and chat',
-      'Missing details and manual rework',
-      'No visibility of approval status',
-    ],
-    after: [
-      'Guided form with required fields',
-      'Structured review and approval flow',
-      'Clear status for every request',
-    ],
+    before: ['Requests sent by email and chat', 'Missing details and manual rework', 'No visibility of approval status'],
+    after: ['Guided form with required fields', 'Structured review and approval flow', 'Clear status for every request'],
     url: 'https://sellerdevelopmentrf.clouditechsolution.com/',
     image: '/assets/projects/seller-development-request-form.webp',
+    updated: '2026-12-04',
     featured: true,
-    accent: '#c2410c',
+    accent: '#f97316',
   },
   {
     slug: 'pesopath',
@@ -182,7 +183,8 @@ export const projects: Project[] = [
     after: ['One dashboard for spending and bills', 'Upcoming installment payments at a glance', 'Payoff projections by strategy'],
     url: 'https://pesopath.clouditechsolution.com/',
     image: '/assets/projects/pesopath.webp',
+    updated: '2026-12-04',
     featured: false,
-    accent: '#15803d',
+    accent: '#22c55e',
   },
 ];

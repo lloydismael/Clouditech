@@ -2,53 +2,60 @@
 import Layout from '../../layouts/Layout.astro';
 import Icon from '../../components/Icon.astro';
 import PageHeader from '../../components/PageHeader.astro';
-import ServicesExplorer from '../../components/ServicesExplorer.astro';
-import CtaBand from '../../components/CtaBand.astro';
-import { services } from '../../data/services';
+import SectionHead from '../../components/SectionHead.astro';
+import ServiceRows from '../../components/ServiceRows.astro';
+import CtaBig from '../../components/CtaBig.astro';
+import { services, journey } from '../../data/services';
+import { site } from '../../data/site';
 ---
 
 <Layout
   title="Azure Services: Migration, DevOps, Managed IT & AI | Clouditech"
   description="Cloud migration, Azure DevOps automation, managed cloud operations, AI and automation, and support from Clouditech, a founder-led Azure partner."
-  jsonLd={services.map((s) => ({
-    '@context': 'https://schema.org',
-    '@type': 'Service',
-    name: s.title,
-    description: s.summary,
-    provider: { '@type': 'Organization', name: 'Clouditech Information Technology Solutions' },
-    url: `https://clouditechsolution.com/services/${s.slug}/`,
-  }))}
+  ogImage="/og/services.png"
+  jsonLd={[
+    {
+      '@context': 'https://schema.org',
+      '@type': 'ItemList',
+      name: 'Clouditech services',
+      itemListElement: services.map((s, i) => ({
+        '@type': 'ListItem',
+        position: i + 1,
+        item: { '@type': 'Service', name: s.title, description: s.summary, url: `${site.url}/services/${s.slug}/`, provider: { '@id': `${site.url}/#organization` } },
+      })),
+    },
+  ]}
 >
-  <PageHeader eyebrow="Services" title="One partner for your whole Azure journey." intro="Start anywhere in the journey. Every service is delivered as code, documented, and designed to be run by your team or ours." />
+  <PageHeader index="S" eyebrow="Services" title="One partner for your whole Azure journey." accent="whole" intro="Start anywhere in the journey. Every service is delivered as code, documented, and designed to be run by your team or ours." />
 
-  <section class="section-pad !pt-4" aria-labelledby="all-services">
+  <section class="pb-24" aria-labelledby="all-services">
     <div class="wrap">
       <h2 id="all-services" class="sr-only">All services</h2>
-      <div class="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-        {services.map((s, i) => (
-          <div data-reveal={String(i % 3)}>
-            <a href={`/services/${s.slug}/`} class="card card-hover group flex h-full flex-col no-underline">
-              <span class="icon-tile"><Icon name={s.icon} /></span>
-              <h3 class="mt-5 text-xl font-bold">{s.title}</h3>
-              <p class="mt-2 font-semibold text-ink">{s.headline}</p>
-              <p class="mt-2 flex-1 text-[0.95rem] text-muted">{s.summary}</p>
-              <span class="mt-6 inline-flex items-center gap-1.5 text-sm font-semibold text-primary">Learn more <Icon name="arrowRight" class="size-4 transition-transform duration-300 group-hover:translate-x-1" /></span>
-            </a>
-          </div>
-        ))}
-      </div>
+      <ServiceRows />
     </div>
   </section>
 
-  <section class="section-pad bg-white/50" aria-labelledby="explorer-title">
+  <section class="section !pt-0" aria-labelledby="journey-title">
     <div class="wrap">
-      <div class="max-w-3xl" data-reveal>
-        <p class="eyebrow">Compare</p>
-        <h2 id="explorer-title" class="mt-4 text-3xl font-bold sm:text-4xl">See outcomes and deliverables side by side.</h2>
-      </div>
-      <ServicesExplorer />
+      <SectionHead index="J" label="The journey" title="Where each service fits." accent="fits" id="journey-title" />
+      <ol class="mt-14 grid gap-px overflow-hidden rounded-[1.75rem] border border-line bg-line md:grid-cols-5">
+        {journey.map((stage, i) => {
+          const svc = services.find((s) => s.stage === stage);
+          return (
+            <li class="group relative bg-paper p-6 transition-colors duration-500 hover:bg-volt hover:text-on-volt" data-reveal={String(i)}>
+              <span class="idx group-hover:!text-on-volt">{String(i + 1).padStart(2, '0')}</span>
+              <p class="display-sm mt-10">{stage}</p>
+              {svc && (
+                <a href={`/services/${svc.slug}/`} class="mt-6 inline-flex items-center gap-2 text-sm font-semibold after:absolute after:inset-0 after:content-['']">
+                  <Icon name={svc.icon} class="size-4" />{svc.title}
+                </a>
+              )}
+            </li>
+          );
+        })}
+      </ol>
     </div>
   </section>
 
-  <CtaBand />
+  <CtaBig line1="Not sure" line2="where to start?" cta="Ask an engineer" />
 </Layout>

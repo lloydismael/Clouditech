@@ -1,0 +1,45 @@
+---
+// Sticky stacked case-study card used on the homepage.
+import Icon from './Icon.astro';
+import Shot from './Shot.astro';
+import type { Project } from '../data/projects';
+
+interface Props {
+  project: Project;
+  n: number;
+  total: number;
+}
+const { project: p, n, total } = Astro.props;
+---
+
+<li class="stack-item" style={`--n:${n}`} data-stack-item>
+  <article class="work-card" style={`--accent:${p.accent}`} data-cursor="view">
+    <div class="work-card-info">
+      <div class="flex items-center justify-between">
+        <span class="label">{String(n + 1).padStart(2, '0')} / {String(total).padStart(2, '0')}</span>
+        <span class="label">{p.category}</span>
+      </div>
+      <span class="accent-bar" aria-hidden="true"></span>
+      <h3 class="work-card-title">
+        <a href={`/projects/${p.slug}/`} class="after:absolute after:inset-0 after:content-['']" transition:name={`title-${p.slug}`}>{p.title}</a>
+      </h3>
+      <p class="lede max-w-md">{p.outcome}</p>
+      <ul class="mt-auto flex flex-wrap gap-1.5" aria-label="Tech stack">
+        {p.stack.map((t) => <li class="chip">{t}</li>)}
+      </ul>
+      <div class="relative z-10 flex flex-wrap items-center gap-x-6 gap-y-2 border-t border-line pt-5">
+        <span class="inline-flex items-center gap-2 font-semibold"><span class="dot"></span>{p.highlight}</span>
+        {p.url && (
+          <a href={p.url} target="_blank" rel="noopener noreferrer" class="ulink ml-auto inline-flex items-center gap-1.5 text-sm font-semibold" aria-label={`Visit the live ${p.title} site (opens in a new tab)`}>
+            Live site <Icon name="arrowUpRight" class="size-4" />
+          </a>
+        )}
+      </div>
+    </div>
+    <div class="work-card-media">
+      <div class="relative" data-parallax="-0.04">
+        <Shot project={p} vtName={`shot-${p.slug}`} sizes="(min-width: 1024px) 55vw, 100vw" />
+      </div>
+    </div>
+  </article>
+</li>

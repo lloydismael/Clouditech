@@ -1,0 +1,33 @@
+---
+import Icon from './Icon.astro';
+import { bookingHref, site } from '../data/site';
+
+interface Props {
+  line1?: string;
+  line2?: string;
+  cta?: string;
+}
+const { line1 = 'Let’s build', line2 = 'something calm.', cta = 'Book a free assessment' } = Astro.props;
+const [w1, ...rest] = line2.split(' ');
+---
+
+<section class="section relative overflow-clip border-t border-line" aria-labelledby="cta-title">
+  <div class="hero-glow" aria-hidden="true" style="--gx:20%;--gy:80%"></div>
+  <div class="wrap">
+    <div class="sec-head" data-reveal-self>
+      <span class="idx">→</span><span class="label label-ink">Start a conversation</span><span class="rule" aria-hidden="true"></span>
+    </div>
+    <div class="mt-12 grid items-end gap-12 lg:grid-cols-[1fr_auto]">
+      <h2 id="cta-title" class="cta-big" data-split>
+        {line1}<br /><em class="it">{w1}</em> {rest.join(' ')}
+      </h2>
+      <a href={bookingHref} class="orb justify-self-start lg:justify-self-end" data-magnetic data-magnetic-strength="0.4">
+        <span>{cta}<br /><Icon name="arrowRight" class="mx-auto mt-2" /></span>
+      </a>
+    </div>
+    <div class="mt-14 flex flex-wrap items-center gap-x-10 gap-y-3 border-t border-line pt-6">
+      <a href={`mailto:${site.email}`} class="display-sm"><span class="roll" data-text={site.email}><span>{site.email}</span></span></a>
+      <span class="label">The first conversation is free and focused on the most useful next step.</span>
+    </div>
+  </div>
+</section>

@@ -15,7 +15,19 @@
     const ctx = canvas.getContext('2d');
     if (!ctx) return () => {};
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const colors = ['#1769e0', '#0b8f83', '#7cc4ff'];
+    // Theme-aware palette, re-read whenever the theme changes
+    let colors: string[] = [];
+    let lineRGB = '23,105,224';
+    let lineAlpha = 0.18;
+    const readPalette = () => {
+      const css = getComputedStyle(document.documentElement);
+      const v = (name: string, fallback: string) => css.getPropertyValue(name).trim() || fallback;
+      colors = [v('--color-primary', '#1769e0'), v('--color-cyan', '#0b8f83'), v('--color-sky', '#7cc4ff')];
+      const hex = colors[0].replace('#', '');
+      if (/^[0-9a-f]{6}$/i.test(hex)) lineRGB = [0, 2, 4].map((i) => parseInt(hex.slice(i, i + 2), 16)).join(',');
+      lineAlpha = document.documentElement.dataset.theme === 'dark' ? 0.24 : 0.18;
+      nodes.forEach((n, i) => (n.c = colors[i % colors.length]));
+    };
     const LINK = 140;
     const FRAME_MS = 1000 / 30;
 
@@ -38,7 +50,7 @@
         vx: (Math.random() - 0.5) * 0.35,
         vy: (Math.random() - 0.5) * 0.35,
         r: Math.random() * 1.8 + 1.2,
-        c: colors[Math.floor(Math.random() * colors.length)],
+        c: colors[Math.floor(Math.random() * colors.length)] ?? '#1769e0',
       }));
       draw();
     };
@@ -56,7 +68,7 @@
           const dx = a.x - b.x, dy = a.y - b.y;
           const d = Math.hypot(dx, dy);
           if (d < LINK) {
-            ctx.strokeStyle = `rgba(23,105,224,${0.18 * (1 - d / LINK)})`;
+            ctx.strokeStyle = `rgba(${lineRGB},${lineAlpha * (1 - d / LINK)})`;
             ctx.lineWidth = 1;
             ctx.beginPath();
             ctx.moveTo(a.x + ox, a.y + oy);
@@ -111,13 +123,20 @@
       visible && !document.hidden ? play() : pause();
     });
 
+    const onTheme = () => {
+      readPalette();
+      draw();
+    };
+    readPalette();
     const ro = new ResizeObserver(resize);
     ro.observe(canvas);
     io.observe(canvas);
     window.addEventListener('pointermove', onPointer, { passive: true });
     document.addEventListener('visibilitychange', onVisibility);
+    window.addEventListener('themechange', onTheme);
 
     return () => {
+      window.removeEventListener('themechange', onTheme);
       pause();
       ro.disconnect();
       io.disconnect();

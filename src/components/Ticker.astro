@@ -1,0 +1,17 @@
+---
+import Icon from './Icon.astro';
+interface Props {
+  items: string[];
+}
+const { items } = Astro.props;
+---
+
+<div class="ticker" aria-label="Technologies we work with" role="region">
+  <ul class="ticker-track" data-ticker>
+    {[0, 1].map((copy) => items.map((t) => (
+      <li class="ticker-item" data-clone={copy ? '' : undefined} aria-hidden={copy ? 'true' : undefined}>
+        {t}<Icon name="asterisk" strokeWidth={2.2} />
+      </li>
+    )))}
+  </ul>
+</div>

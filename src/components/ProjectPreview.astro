@@ -1,13 +1,24 @@
 ---
+import { Picture } from 'astro:assets';
 import Icon from './Icon.astro';
 import type { Project } from '../data/projects';
+import { findLocalImage, widthsFor } from '../lib/images';
 
 interface Props {
   project: Project;
+  /** Above-the-fold usage: load eagerly with high fetch priority */
+  priority?: boolean;
+  sizes?: string;
+  /** View-transition name for the card -> case-study image morph */
+  vtName?: string;
 }
-const { project: p } = Astro.props;
+const { project: p, priority = false, sizes = '(min-width: 1024px) 33vw, (min-width: 768px) 50vw, 100vw', vtName } = Astro.props;
 const host = p.url ? new URL(p.url).hostname : '';
 const Tag = p.url ? 'a' : 'div';
+const local = findLocalImage(p.image);
+const alt = `${p.title} ${p.previewLabel ? 'illustration' : 'website screenshot'}`;
+const loading = priority ? 'eager' : 'lazy';
+const fetchpriority = priority ? 'high' : 'auto';
 ---
 
 <Tag
@@ -21,12 +32,24 @@ const Tag = p.url ? 'a' : 'div';
   <div class="project-preview">
     <div class="preview-toolbar" aria-hidden="true">
       <span class="preview-dots"><i></i><i></i><i></i></span>
-      <span class="preview-address">{host || p.category}</span>
+      <span class="preview-address"><Icon name="lock" class="size-3 shrink-0" />{host || p.category}</span>
       {p.url && <Icon name="arrowUpRight" class="size-3.5 shrink-0 text-muted" />}
     </div>
-    <div class="preview-screen">
-      {p.image ? (
-        <img src={p.image} alt={`${p.title} ${p.previewLabel ? 'illustration' : 'website screenshot'}`} loading="lazy" decoding="async" width="1440" height="1000" />
+    <div class="preview-screen" style={vtName ? `view-transition-name: ${vtName}` : undefined}>
+      {local ? (
+        <Picture
+          src={local}
+          alt={alt}
+          formats={['avif', 'webp']}
+          widths={widthsFor(local)}
+          sizes={sizes}
+          quality={82}
+          loading={loading}
+          decoding="async"
+          fetchpriority={fetchpriority}
+        />
+      ) : p.image ? (
+        <img src={p.image} alt={alt} loading={loading} decoding="async" fetchpriority={fetchpriority} width="1440" height="1000" />
       ) : (
         <div class="preview-placeholder">
           <Icon name="code" class="size-10" />
@@ -43,7 +66,7 @@ const Tag = p.url ? 'a' : 'div';
 </Tag>
 
 <style>
-  .project-preview { background: #f5f8fc; }
+  .project-preview { background: var(--color-sunken); }
   .preview-toolbar {
     display: flex;
     align-items: center;
@@ -51,15 +74,32 @@ const Tag = p.url ? 'a' : 'div';
     min-height: 2.75rem;
     padding: 0.65rem 1rem;
     border-bottom: 1px solid var(--color-line);
-    background: white;
+    background: var(--color-surface);
   }
-  .preview-dots { display: flex; gap: 0.25rem; flex-shrink: 0; }
-  .preview-dots i { width: 0.4rem; height: 0.4rem; border-radius: 50%; background: #cbd5e1; }
-  .preview-address { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-family: var(--font-mono); font-size: 0.65rem; color: var(--color-muted); }
+  .preview-dots { display: flex; gap: 0.3rem; flex-shrink: 0; }
+  .preview-dots i { width: 0.5rem; height: 0.5rem; border-radius: 50%; background: color-mix(in oklab, var(--color-muted) 40%, transparent); }
+  .project-preview-link:hover .preview-dots i:nth-child(1) { background: #ff5f57; }
+  .project-preview-link:hover .preview-dots i:nth-child(2) { background: #febc2e; }
+  .project-preview-link:hover .preview-dots i:nth-child(3) { background: #28c840; }
+  .preview-dots i { transition: background-color var(--dur-base); }
+  .preview-address {
+    display: inline-flex; align-items: center; gap: 0.4rem; justify-content: center;
+    flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+    padding: 0.2rem 0.75rem; border-radius: 999px; background: var(--color-sunken);
+    font-family: var(--font-mono); font-size: 0.65rem; color: var(--color-muted);
+  }
   .preview-screen { aspect-ratio: 36 / 25; overflow: hidden; }
-  .preview-screen img { display: block; width: 100%; height: 100%; object-fit: contain; }
+  .preview-screen :global(img) {
+    display: block; width: 100%; height: 100%; object-fit: cover; object-position: top;
+    transform: scale(1.001);
+    transition: transform 900ms var(--ease-out-expo);
+  }
+  .project-preview-link:hover .preview-screen :global(img) { transform: scale(1.045); }
   .preview-placeholder { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1rem; height: 100%; padding: 1.5rem; text-align: center; font-weight: 700; color: white; background: linear-gradient(135deg, var(--accent), #0e1e36); }
-  .preview-caption { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.5rem; padding: 0.65rem 1rem; border-top: 1px solid var(--color-line); color: var(--color-muted); font-size: 0.7rem; }
+  .preview-caption { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.5rem; padding: 0.65rem 1rem; border-top: 1px solid var(--color-line); color: var(--color-muted); font-size: 0.7rem; background: var(--color-surface); }
   .project-preview-link:hover .preview-caption { color: var(--color-primary); }
   a.project-preview-link:focus-visible { outline: 3px solid var(--color-primary); outline-offset: -3px; }
+  @media (prefers-reduced-motion: reduce) {
+    .project-preview-link:hover .preview-screen :global(img) { transform: none; }
+  }
 </style>

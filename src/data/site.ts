@@ -14,15 +14,18 @@ export const site = {
   schedulerUrl: '',
 };
 
+// Last site-wide content/design update (ISO date). Sitemap fallback for pages without their own date.
+export const contentUpdated = '2026-12-04';
+
 export const bookingHref =
   site.schedulerUrl || `mailto:${site.email}?subject=${encodeURIComponent('Azure assessment request')}`;
 
 export const nav = [
-  { href: '/services/', label: 'Services' },
-  { href: '/projects/', label: 'Projects' },
-  { href: '/about/', label: 'About' },
-  { href: '/contact/', label: 'Contact' },
-];
+  { href: '/services/', label: 'Services', icon: 'layers' },
+  { href: '/projects/', label: 'Work', icon: 'grid' },
+  { href: '/about/', label: 'About', icon: 'user' },
+  { href: '/contact/', label: 'Contact', icon: 'mail' },
+] as const;
 
 // Only publish verifiable numbers here. Leave the array empty to hide the stats band.
 export const stats: { value: number; suffix?: string; label: string }[] = [

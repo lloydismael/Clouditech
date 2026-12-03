@@ -1,0 +1,25 @@
+---
+interface Props {
+  index: string;
+  label: string;
+  title?: string;
+  accent?: string;
+  id?: string;
+  class?: string;
+}
+const { index, label, title, accent, id, class: className } = Astro.props;
+const [before, after] = title && accent && title.includes(accent) ? title.split(accent) : [title, undefined];
+---
+
+<div class={className}>
+  <div class="sec-head" data-reveal-self>
+    <span class="idx">{index}</span>
+    <span class="label label-ink" id={title ? undefined : id}>{label}</span>
+    <span class="rule" aria-hidden="true"></span>
+  </div>
+  {title && (
+    <h2 id={id} class="display-md mt-10 max-w-[18ch]" data-split>
+      {before}{after !== undefined && <><em class="it">{accent}</em>{after}</>}
+    </h2>
+  )}
+</div>

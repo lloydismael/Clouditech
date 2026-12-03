@@ -12,6 +12,8 @@ export interface Service {
   stack: string[];
   stage: 'Assess' | 'Migrate' | 'Automate' | 'Operate' | 'Optimize';
   relatedProject?: string;
+  // ISO date of the last meaningful content change. Used for sitemap <lastmod>.
+  updated?: string;
 }
 
 export const services: Service[] = [
@@ -31,6 +33,7 @@ export const services: Service[] = [
     deliverables: ['Current-state assessment', 'Target architecture', 'Migration wave plan', 'Landing zone (IaC)', 'Cutover runbooks'],
     stack: ['Azure Migrate', 'Landing Zones', 'Entra ID', 'Bicep'],
     stage: 'Migrate',
+    updated: '2026-12-04',
   },
   {
     slug: 'azure-devops',
@@ -49,6 +52,7 @@ export const services: Service[] = [
     stack: ['Terraform', 'Bicep', 'GitHub Actions', 'Azure DevOps', 'Containers'],
     stage: 'Automate',
     relatedProject: 'request-hub',
+    updated: '2026-12-04',
   },
   {
     slug: 'managed-it',
@@ -67,6 +71,7 @@ export const services: Service[] = [
     stack: ['Azure Monitor', 'Defender for Cloud', 'Azure Policy', 'Azure Backup'],
     stage: 'Operate',
     relatedProject: 'azure-csp-calculator',
+    updated: '2026-12-04',
   },
   {
     slug: 'ai-automation',
@@ -85,6 +90,7 @@ export const services: Service[] = [
     stack: ['Azure OpenAI', 'Azure Functions', 'Logic Apps', 'Power Platform'],
     stage: 'Optimize',
     relatedProject: 'putocopy',
+    updated: '2026-12-04',
   },
   {
     slug: 'support',
@@ -102,6 +108,7 @@ export const services: Service[] = [
     deliverables: ['Technical support', 'Architecture reviews', 'Roadmap planning', 'Knowledge transfer'],
     stack: ['Microsoft Azure', 'Microsoft 365', 'Entra ID'],
     stage: 'Assess',
+    updated: '2026-12-04',
   },
 ];
 

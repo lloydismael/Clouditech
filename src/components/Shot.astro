@@ -1,0 +1,37 @@
+---
+// Browser-frame screenshot. Uses an optimised <Picture> when a high-res source exists in src/assets/projects.
+import { Picture } from 'astro:assets';
+import type { Project } from '../data/projects';
+import { findLocalImage, widthsFor } from '../lib/images';
+
+interface Props {
+  project: Project;
+  priority?: boolean;
+  sizes?: string;
+  /** View-transition name so the image morphs between list and case study */
+  vtName?: string;
+}
+const { project: p, priority = false, sizes = '(min-width: 1024px) 50vw, 100vw', vtName } = Astro.props;
+const host = p.url ? new URL(p.url).hostname : p.category;
+const local = findLocalImage(p.image);
+const alt = `${p.title} ${p.previewLabel ? 'illustration' : 'website screenshot'}`;
+const loading = priority ? 'eager' : 'lazy';
+const fetchpriority = priority ? 'high' : 'auto';
+---
+
+<div class="shot" style={vtName ? `view-transition-name:${vtName}` : undefined}>
+  <div class="shot-bar" aria-hidden="true">
+    <span class="dots"><i></i><i></i><i></i></span>
+    <span class="shot-url">{host}</span>
+    <span class="w-6"></span>
+  </div>
+  <div class="shot-screen">
+    {local ? (
+      <Picture src={local} alt={alt} formats={['avif', 'webp']} widths={widthsFor(local)} sizes={sizes} quality={82} loading={loading} decoding="async" fetchpriority={fetchpriority} />
+    ) : p.image ? (
+      <img src={p.image} alt={alt} loading={loading} decoding="async" fetchpriority={fetchpriority} width="1440" height="1000" />
+    ) : (
+      <div class="shot-placeholder"><strong>{p.title}</strong><span>{p.highlight}</span></div>
+    )}
+  </div>
+</div>
